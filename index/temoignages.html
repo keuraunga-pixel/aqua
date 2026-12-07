@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Témoignages — AquaPro Cameroun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#08142A;--nuit-light:#0F2342;--ocean:#0A4D68;--aqua:#00B4D8;--aqua-hover:#0096B4;--white:#FFFFFF;--text-light:#A0B2C6;--border:rgba(255,255,255,0.1);--font-serif:'Playfair Display',serif;--font-sans:'Inter',sans-serif;--ease:cubic-bezier(0.16,1,0.3,1);}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-sans);background:var(--nuit);color:var(--white);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4,blockquote{font-family:var(--font-serif);font-weight:400;line-height:1.15;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;border:none;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 32px;border-radius:50px;font-weight:500;font-size:15px;transition:all 0.4s var(--ease);}
+.btn-primary{background:var(--aqua);color:var(--nuit);}
+.btn-primary:hover{background:var(--aqua-hover);transform:translateY(-3px);box-shadow:none;}
+.btn-outline{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.3);}
+.btn-outline:hover{background:rgba(255,255,255,0.1);border-color:var(--white);transform:translateY(-3px);}
+
+.header-wrapper{position:fixed;top:20px;left:0;width:100%;z-index:1000;display:flex;justify-content:center;padding:0 20px;transition:top 0.4s var(--ease);}
+.header-wrapper.scrolled{top:10px;}
+header{background:rgba(8,20,42,0.7);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:50px;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;width:100%;max-width:1200px;box-shadow:none;}
+.logo{font-family:var(--font-serif);font-size:22px;display:flex;align-items:center;gap:10px;}
+.logo span{color:var(--aqua);font-style:italic;}
+nav ul{display:flex;gap:32px;list-style:none;}
+nav a{font-size:14.5px;font-weight:500;color:rgba(255,255,255,0.7);transition:color 0.3s;}
+nav a:hover,nav a.active{color:var(--white);}
+.header-right{display:flex;align-items:center;gap:16px;}
+.menu-toggle{display:none;background:none;color:white;font-size:24px;}
+
+.page-hero{padding:180px 20px 80px;text-align:center;background:linear-gradient(to bottom,rgba(8,20,42,0.85),var(--nuit)),url('https://images.unsplash.com/photo-1544943910-4c1dc44aab44?w=1920&q=80') center/cover;position:relative;}
+.page-hero::after{content:'';position:absolute;inset:0;background:rgba(8,20,42,0.4);}
+.page-hero>*{position:relative;z-index:2;}
+.page-hero .tag{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--aqua);font-weight:600;display:block;margin-bottom:16px;}
+.page-hero h1{font-size:clamp(2.5rem,6vw,4.5rem);margin-bottom:20px;}
+.page-hero h1 em{font-style:italic;color:var(--aqua);}
+.page-hero p{font-size:1.1rem;color:rgba(255,255,255,0.8);max-width:600px;margin:0 auto;font-weight:300;}
+
+/* STATS */
+.stats-row{max-width:1000px;margin:-40px auto 80px;padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative;z-index:3;}
+.stat-box{background:var(--nuit-light);border:1px solid var(--border);border-radius:20px;padding:32px 20px;text-align:center;backdrop-filter:blur(10px);}
+.stat-box .n{font-family:var(--font-serif);font-size:2.5rem;color:var(--aqua);line-height:1;margin-bottom:8px;}
+.stat-box .l{font-size:13px;color:var(--text-light);text-transform:uppercase;letter-spacing:1px;}
+
+/* FEATURED TESTIMONIAL */
+.featured{max-width:900px;margin:0 auto 80px;padding:0 20px;text-align:center;}
+.featured .quote-mark{font-family:var(--font-serif);font-size:8rem;line-height:0.5;color:var(--aqua);opacity:0.4;display:block;margin-bottom:20px;}
+.featured blockquote{font-size:clamp(1.6rem,3vw,2.4rem);font-style:italic;line-height:1.4;margin-bottom:30px;}
+.featured .author{font-size:1.1rem;font-weight:500;}
+.featured .author span{display:block;font-size:0.9rem;color:var(--text-light);margin-top:4px;font-weight:400;}
+
+/* TESTIMONIAL GRID */
+.section-testi{max-width:1200px;margin:0 auto;padding:0 20px 100px;}
+.section-testi h2{text-align:center;font-size:clamp(2rem,4vw,3rem);margin-bottom:60px;}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+.testi-card{background:var(--nuit-light);border:1px solid var(--border);border-radius:24px;padding:36px 30px;transition:all 0.4s var(--ease);display:flex;flex-direction:column;}
+.testi-card:hover{transform:translateY(-8px);border-color:rgba(0,180,216,0.4);box-shadow:none;}
+.stars{color:var(--aqua);font-size:1.1rem;letter-spacing:2px;margin-bottom:20px;}
+.testi-card blockquote{font-size:1.05rem;line-height:1.6;color:rgba(255,255,255,0.9);margin-bottom:24px;flex:1;font-style:italic;}
+.testi-card .author{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid var(--border);}
+.author-avatar{width:48px;height:48px;border-radius:50%;background-size:cover;background-position:center;flex-shrink:0;border:2px solid var(--aqua);}
+.author-info h4{font-size:1rem;margin-bottom:2px;font-family:var(--font-sans);font-weight:600;}
+.author-info span{font-size:0.85rem;color:var(--text-light);}
+
+/* CTA */
+.section-cta{text-align:center;padding:120px 20px;background:linear-gradient(to bottom,var(--nuit),var(--nuit-light));position:relative;overflow:hidden;}
+.section-cta h2{font-size:clamp(2rem,4vw,3.5rem);margin-bottom:24px;}
+.section-cta h2 em{font-style:italic;color:var(--aqua);}
+.section-cta p{color:var(--text-light);font-size:1.1rem;max-width:600px;margin:0 auto 40px;}
+
+/* FOOTER */
+footer{background:var(--nuit);padding:80px 20px 30px;border-top:1px solid var(--border);}
+.footer-grid{max-width:1200px;margin:0 auto 60px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;}
+.footer-brand h3{font-size:1.8rem;margin-bottom:16px;}
+.footer-brand p{color:var(--text-light);font-size:0.9rem;max-width:300px;}
+.footer-col h4{font-family:var(--font-sans);font-size:1rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px;color:var(--aqua);}
+.footer-col a,.footer-col p{display:block;color:var(--text-light);margin-bottom:12px;font-size:0.9rem;transition:0.2s;}
+.footer-col a:hover{color:var(--white);padding-left:5px;}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:30px;border-top:1px solid var(--border);display:flex;justify-content:space-between;color:var(--text-light);font-size:0.85rem;}
+
+/* WHATSAPP — SANS HALO */
+.whatsapp-float{position:fixed;bottom:30px;right:30px;background:#25D366;color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:none;z-index:1000;transition:transform 0.3s;}
+.whatsapp-float:hover{transform:scale(1.1) rotate(5deg);}
+.whatsapp-float svg{width:32px;height:32px;fill:white;}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease);}
+.reveal.active{opacity:1;transform:translateY(0);}
+
+@media(max-width:1024px){.testi-grid{grid-template-columns:1fr 1fr;}.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){nav{display:none;}.menu-toggle{display:block;}.header-right .btn{display:none;}.testi-grid{grid-template-columns:1fr;}.stats-row{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr;}.footer-bottom{flex-direction:column;text-align:center;gap:10px;}.page-hero{padding:140px 20px 60px;}}
+</style>
+</head>
+<body>
+
+<div class="header-wrapper" id="headerWrapper">
+  <header>
+    <a href="index.html" class="logo">🐟 Aqua<span>Pro</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="produits.html">Produits</a></li>
+        <li><a href="apropos.html">À propos</a></li>
+        <li><a href="temoignages.html" class="active">Témoignages</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <a href="produits.html" class="btn btn-primary" style="padding:10px 24px;font-size:14px;">Commander →</a>
+      <button class="menu-toggle">☰</button>
+    </div>
+  </header>
+</div>
+
+<section class="page-hero">
+  <span class="tag">Ils nous font confiance</span>
+  <h1>Des histoires, <em>pas des promesses</em></h1>
+  <p>Pisciculteurs, grossistes, restaurateurs : découvrez ce qu'ils disent d'AquaPro.</p>
+</section>
+
+<div class="stats-row">
+  <div class="stat-box reveal"><div class="n">150+</div><div class="l">Clients réguliers</div></div>
+  <div class="stat-box reveal"><div class="n">10</div><div class="l">Villes livrées</div></div>
+  <div class="stat-box reveal"><div class="n">4.9/5</div><div class="l">Satisfaction moyenne</div></div>
+</div>
+
+<section class="featured reveal">
+  <span class="quote-mark">"</span>
+  <blockquote>Des alevins vigoureux et un taux de survie au rendez-vous. Depuis qu'on travaille avec AquaPro, nos rendements ont changé d'échelle.</blockquote>
+  <div class="author">Étienne M.<span>Pisciculteur, Yaoundé</span></div>
+</section>
+
+<section class="section-testi">
+  <h2 class="reveal">Ce qu'ils disent de nous</h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>« La régularité d'approvisionnement et la qualité du calibre 500g font toute la différence pour mon restaurant. Je recommande sans hésiter. »</blockquote>
+      <div class="author"><div class="author-avatar" style="background-image:url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80');"></div><div class="author-info"><h4>Clarisse N.</h4><span>Restauratrice, Mfou</span></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>« Sérieux, réactivité et conseils techniques. C'est un vrai partenaire pour développer mon activité. L'équipe est joignable à toute heure. »</blockquote>
+      <div class="author"><div class="author-avatar" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80');"></div><div class="author-info"><h4>Bernard T.</h4><span>Grossiste, Centre</span></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>« J'ai démarré avec 500 alevins, sans minimum de commande. Aujourd'hui j'en commande 20 000 par cycle. AquaPro a cru en moi dès le début. »</blockquote>
+      <div class="author"><div class="author-avatar" style="background-image:url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&q=80');"></div><div class="author-info"><h4>Aïcha B.</h4><span>Piscicultrice, Obala</span></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>« Livraison en 24h à Douala, alevins en parfaite santé à l'arrivée. La logistique est impeccable, même à distance. »</blockquote>
+      <div class="author"><div class="author-avatar" style="background-image:url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80');"></div><div class="author-info"><h4>Franck E.</h4><span>Pisciculteur, Douala</span></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>« Les conseils techniques des ingénieurs m'ont permis d'augmenter mon taux de survie de 70% à 92% en un cycle. Un vrai game-changer. »</blockquote>
+      <div class="author"><div class="author-avatar" style="background-image:url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80');"></div><div class="author-info"><h4>Marie-Claire O.</h4><span>Piscicultrice, Bafoussam</span></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>« Pour nos événements, la qualité du poisson de table est essentielle. AquaPro livre toujours à la hauteur, avec une fraîcheur irréprochable. »</blockquote>
+      <div class="author"><div class="author-avatar" style="background-image:url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&q=80');"></div><div class="author-info"><h4>Serge K.</h4><span>Traiteur, Yaoundé</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-cta">
+  <h2 class="reveal">Rejoignez-les, <em>écrivez votre histoire</em></h2>
+  <p class="reveal">Que vous démarriez ou développiez votre activité, nous avons la solution adaptée.</p>
+  <div class="reveal">
+    <a href="produits.html" class="btn btn-primary">Voir nos produits →</a>
+    <a href="contact.html" class="btn btn-outline" style="margin-left:12px;">Nous contacter</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand reveal"><h3>🐟 Aqua<span style="color:var(--aqua);font-style:italic;">Pro</span></h3><p>Ferme piscicole de Mfou. Production d'alevins et de poissons de table de qualité depuis 2020.</p></div>
+    <div class="footer-col reveal"><h4>Navigation</h4><a href="index.html">Accueil</a><a href="produits.html">Alevins</a><a href="produits.html">Poissons de table</a><a href="apropos.html">À propos</a></div>
+    <div class="footer-col reveal"><h4>Contact</h4><p>📍 Mfou, Région du Centre</p><p>📞 +237 6XX XX XX XX</p><p>✉️ contact@aquapro-cm.com</p></div>
+    <div class="footer-col reveal"><h4>Paiement</h4><p>📱 MTN Mobile Money</p><p>📱 Orange Money</p><p>💳 Virement bancaire</p></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 AquaPro Cameroun — Tous droits réservés.</span><span>Conçu avec passion.</span></div>
+</footer>
+
+<a href="https://wa.me/237600000000" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16.004 0h-.008C7.174 0 .005 7.17.005 16c0 3.5 1.128 6.744 3.046 9.378L1.05 31.95l6.79-2.17A15.9 15.9 0 0 0 16.004 32C24.83 32 32 24.83 32 16S24.83 0 16.004 0zm0 29.09a13.05 13.05 0 0 1-6.66-1.83l-.478-.284-4.03 1.288 1.31-3.93-.31-.5A13.03 13.03 0 0 1 2.91 16c0-7.22 5.87-13.09 13.09-13.09 7.22 0 13.09 5.87 13.09 13.09 0 7.22-5.87 13.09-13.09 13.09zm7.18-9.81c-.39-.196-2.32-1.145-2.68-1.275-.36-.13-.62-.196-.88.196-.26.39-1.01 1.275-1.24 1.535-.23.26-.455.29-.845.096-.39-.196-1.65-.608-3.14-1.94-1.16-1.035-1.94-2.31-2.17-2.7-.23-.39-.024-.6.17-.793.174-.174.39-.455.585-.685.195-.23.26-.39.39-.65.13-.26.065-.49-.033-.685-.098-.196-.88-2.12-1.205-2.9-.317-.76-.64-.657-.88-.67-.23-.01-.49-.012-.75-.012-.26 0-.685.098-1.044.49-.358.39-1.37 1.34-1.37 3.26s1.402 3.78 1.597 4.04c.196.26 2.76 4.21 6.69 5.905.935.404 1.665.645 2.235.826.94.298 1.794.256 2.47.155.754-.112 2.32-.948 2.65-1.863.327-.915.327-1.7.23-1.863-.098-.163-.36-.26-.75-.455z"/></svg>
+</a>
+
+<script>
+window.addEventListener('scroll',()=>{const h=document.getElementById('headerWrapper');if(window.scrollY>50)h.classList.add('scrolled');else h.classList.remove('scrolled');});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');obs.unobserve(e.target);}});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
