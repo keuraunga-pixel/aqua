@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produits — AquaPro Cameroun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --nuit: #08142A; --nuit-light: #0F2342; --ocean: #0A4D68;
+  --aqua: #00B4D8; --aqua-hover: #0096B4; --white: #FFFFFF;
+  --text-light: #A0B2C6; --border: rgba(255,255,255,0.1);
+  --font-serif: 'Playfair Display', serif; --font-sans: 'Inter', sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:var(--font-sans); background:var(--nuit); color:var(--white); line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+h1,h2,h3,h4,blockquote { font-family:var(--font-serif); font-weight:400; line-height:1.15; }
+a { text-decoration:none; color:inherit; }
+button { font-family:inherit; cursor:pointer; border:none; }
+
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:16px 32px; border-radius:50px; font-weight:500; font-size:15px; transition:all 0.4s var(--ease); }
+.btn-primary { background:var(--aqua); color:var(--nuit); }
+.btn-primary:hover { background:var(--aqua-hover); transform:translateY(-3px); box-shadow:none; }
+.btn-outline { background:transparent; color:var(--white); border:1px solid rgba(255,255,255,0.3); }
+.btn-outline:hover { background:rgba(255,255,255,0.1); border-color:var(--white); transform:translateY(-3px); }
+
+.header-wrapper { position:fixed; top:20px; left:0; width:100%; z-index:1000; display:flex; justify-content:center; padding:0 20px; transition:top 0.4s var(--ease); }
+.header-wrapper.scrolled { top:10px; }
+header { background:rgba(8,20,42,0.7); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid var(--border); border-radius:50px; padding:12px 24px; display:flex; justify-content:space-between; align-items:center; width:100%; max-width:1200px; box-shadow:none; transition:padding 0.4s var(--ease); }
+.logo { font-family:var(--font-serif); font-size:22px; display:flex; align-items:center; gap:10px; }
+.logo span { color:var(--aqua); font-style:italic; }
+nav ul { display:flex; gap:32px; list-style:none; }
+nav a { font-size:14.5px; font-weight:500; color:rgba(255,255,255,0.7); transition:color 0.3s; }
+nav a:hover, nav a.active { color:var(--white); }
+.header-right { display:flex; align-items:center; gap:16px; }
+.cart-btn { background:rgba(255,255,255,0.05); border:1px solid var(--border); color:white; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px; position:relative; transition:0.3s; }
+.cart-btn:hover { background:rgba(255,255,255,0.1); transform:scale(1.05); }
+.cart-count { position:absolute; top:-2px; right:-2px; background:var(--aqua); color:var(--nuit); font-size:11px; font-weight:700; width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.menu-toggle { display:none; background:none; color:white; font-size:24px; }
+
+/* PAGE HEADER */
+.page-hero {
+  padding: 180px 20px 80px;
+  text-align: center;
+  background: linear-gradient(to bottom, rgba(8,20,42,0.85), var(--nuit)), url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1920&q=80') center/cover;
+  position: relative;
+}
+.page-hero::after { content:''; position:absolute; inset:0; background:rgba(8,20,42,0.4); }
+.page-hero > * { position: relative; z-index: 2; }
+.page-hero .tag { font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--aqua); font-weight:600; display:block; margin-bottom:16px; }
+.page-hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); margin-bottom:20px; }
+.page-hero h1 em { font-style:italic; color:var(--aqua); }
+.page-hero p { font-size:1.1rem; color:rgba(255,255,255,0.8); max-width:600px; margin:0 auto; font-weight:300; }
+
+/* FILTER BAR */
+.filter-bar {
+  max-width: 1200px; margin: -30px auto 60px;
+  background: var(--nuit-light);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+  display: flex; gap: 12px; flex-wrap: wrap;
+  justify-content: center;
+  position: relative; z-index: 3;
+  box-shadow: none;
+}
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-light);
+  padding: 10px 24px; border-radius: 50px;
+  font-size: 14px; font-weight: 500;
+  transition: 0.3s;
+}
+.filter-btn:hover { border-color: var(--aqua); color: var(--white); }
+.filter-btn.active { background: var(--aqua); border-color: var(--aqua); color: var(--nuit); }
+
+/* PRODUCT GRID */
+.catalog {
+  max-width: 1200px; margin: 0 auto; padding: 0 20px 100px;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}
+.prod-card {
+  background: var(--nuit-light);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease), border-color 0.4s;
+  display: flex; flex-direction: column;
+}
+.prod-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0,180,216,0.4);
+  box-shadow: none;
+}
+.prod-image {
+  height: 240px;
+  background-size: cover; background-position: center;
+  position: relative;
+}
+.prod-image::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(15,35,66,0.9), transparent 60%); }
+.prod-badge {
+  position: absolute; top: 16px; left: 16px;
+  background: var(--aqua); color: var(--nuit);
+  padding: 6px 14px; border-radius: 50px;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  z-index: 2;
+}
+.prod-body { padding: 28px; flex:1; display:flex; flex-direction:column; }
+.prod-body h3 { font-size: 1.6rem; margin-bottom: 10px; }
+.prod-body p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 20px; flex:1; }
+.prod-price { display:flex; justify-content:space-between; align-items:center; padding-top:16px; border-top:1px solid var(--border); }
+.prod-price .amount { font-family: var(--font-serif); font-size: 1.5rem; color: var(--aqua); }
+.prod-price .unit { font-size: 12px; color: var(--text-light); display:block; margin-top:2px; }
+.prod-price button {
+  background: var(--aqua); color: var(--nuit);
+  padding: 12px 22px; border-radius: 50px;
+  font-weight: 600; font-size: 13px;
+  transition: 0.3s;
+}
+.prod-price button:hover { background: var(--white); transform: scale(1.05); }
+
+/* FOOTER */
+footer { background: var(--nuit); padding: 80px 20px 30px; border-top: 1px solid var(--border); }
+.footer-grid { max-width: 1200px; margin: 0 auto 60px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+.footer-brand h3 { font-size: 1.8rem; margin-bottom: 16px; }
+.footer-brand p { color: var(--text-light); font-size: 0.9rem; max-width: 300px; }
+.footer-col h4 { font-family: var(--font-sans); font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; color: var(--aqua); }
+.footer-col a, .footer-col p { display: block; color: var(--text-light); margin-bottom: 12px; font-size: 0.9rem; transition: 0.2s; }
+.footer-col a:hover { color: var(--white); padding-left: 5px; }
+.footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 30px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; color: var(--text-light); font-size: 0.85rem; }
+
+/* WHATSAPP — SANS HALO */
+.whatsapp-float { position:fixed; bottom:30px; right:30px; background:#25D366; color:white; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:none; z-index:1000; transition:transform 0.3s; }
+.whatsapp-float:hover { transform:scale(1.1) rotate(5deg); }
+.whatsapp-float svg { width:32px; height:32px; fill:white; }
+
+/* CART */
+.overlay { position:fixed; inset:0; background:rgba(8,20,42,0.8); backdrop-filter:blur(5px); z-index:1999; opacity:0; pointer-events:none; transition:0.3s; }
+.overlay.active { opacity:1; pointer-events:all; }
+.cart-panel { position:fixed; top:0; right:-450px; width:450px; max-width:100%; height:100vh; background:var(--nuit); border-left:1px solid var(--border); z-index:2000; transition:right 0.5s var(--ease); display:flex; flex-direction:column; }
+.cart-panel.open { right:0; }
+.cart-header { padding:24px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.cart-header h3 { font-size:1.5rem; }
+.cart-close { background:none; color:var(--text-light); font-size:24px; transition:0.3s; }
+.cart-close:hover { color:white; transform:rotate(90deg); }
+.cart-items { flex:1; overflow-y:auto; padding:24px; }
+.cart-empty { text-align:center; color:var(--text-light); margin-top:50px; }
+.cart-item { display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--border); }
+.cart-item-image { width:70px; height:70px; border-radius:12px; background-size:cover; background-position:center; }
+.cart-item-info { flex:1; }
+.cart-item-info h4 { font-size:1rem; margin-bottom:4px; color:white; }
+.cart-item-info p { font-size:0.85rem; color:var(--text-light); }
+.cart-item-price { font-weight:600; color:var(--aqua); }
+.cart-item-remove { background:none; color:var(--text-light); font-size:18px; margin-top:8px; transition:0.3s; }
+.cart-item-remove:hover { color:#EF4444; transform:scale(1.1); }
+.cart-footer { padding:24px; border-top:1px solid var(--border); background:var(--nuit-light); }
+.cart-total { display:flex; justify-content:space-between; font-size:1.2rem; font-weight:600; margin-bottom:20px; }
+.checkout-btn { width:100%; padding:16px; background:var(--aqua); color:var(--nuit); border-radius:50px; font-weight:700; font-size:1rem; transition:0.3s; }
+.checkout-btn:hover { background:var(--aqua-hover); transform:translateY(-2px); box-shadow:none; }
+
+.reveal { opacity:0; transform:translateY(40px); transition:opacity 1s var(--ease), transform 1s var(--ease); }
+.reveal.active { opacity:1; transform:translateY(0); }
+
+@media (max-width:1024px) { .footer-grid { grid-template-columns:1fr 1fr; } }
+@media (max-width:768px) {
+  nav { display:none; } .menu-toggle { display:block; } .header-right .btn { display:none; }
+  .footer-grid { grid-template-columns:1fr; } .footer-bottom { flex-direction:column; text-align:center; gap:10px; }
+  .page-hero { padding: 140px 20px 60px; }
+  .filter-bar { margin: -20px 20px 40px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header-wrapper" id="headerWrapper">
+  <header>
+    <a href="index.html" class="logo">🐟 Aqua<span>Pro</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="produits.html" class="active">Produits</a></li>
+        <li><a href="apropos.html">À propos</a></li>
+        <li><a href="temoignages.html">Témoignages</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <button class="cart-btn" onclick="toggleCart()">🛒 <span class="cart-count" id="cartCount">0</span></button>
+      <a href="contact.html" class="btn btn-primary" style="padding:10px 24px; font-size:14px;">Commander →</a>
+      <button class="menu-toggle">☰</button>
+    </div>
+  </header>
+</div>
+
+<section class="page-hero">
+  <span class="tag">Notre Catalogue</span>
+  <h1>Des produits <em>d'exception</em></h1>
+  <p>Alevins vigoureux, poissons de table calibrés et aliments adaptés. Chaque produit est contrôlé par nos ingénieurs.</p>
+</section>
+
+<div class="filter-bar reveal">
+  <button class="filter-btn active" data-filter="all">Tout</button>
+  <button class="filter-btn" data-filter="alevins">Alevins</button>
+  <button class="filter-btn" data-filter="table">Poissons de table</button>
+  <button class="filter-btn" data-filter="aliments">Aliments</button>
+</div>
+
+<section class="catalog">
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand reveal">
+      <h3>🐟 Aqua<span style="color:var(--aqua); font-style:italic;">Pro</span></h3>
+      <p>Ferme piscicole de Mfou. Production d'alevins et de poissons de table de qualité depuis 2020.</p>
+    </div>
+    <div class="footer-col reveal">
+      <h4>Navigation</h4>
+      <a href="index.html">Accueil</a>
+      <a href="produits.html">Alevins</a>
+      <a href="produits.html">Poissons de table</a>
+      <a href="apropos.html">À propos</a>
+    </div>
+    <div class="footer-col reveal">
+      <h4>Contact</h4>
+      <p>📍 Mfou, Région du Centre</p>
+      <p>📞 +237 6XX XX XX XX</p>
+      <p>✉️ contact@aquapro-cm.com</p>
+    </div>
+    <div class="footer-col reveal">
+      <h4>Paiement</h4>
+      <p>📱 MTN Mobile Money</p>
+      <p>📱 Orange Money</p>
+      <p>💳 Virement bancaire</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 AquaPro Cameroun — Tous droits réservés.</span>
+    <span>Conçu avec passion.</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/237600000000" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16.004 0h-.008C7.174 0 .005 7.17.005 16c0 3.5 1.128 6.744 3.046 9.378L1.05 31.95l6.79-2.17A15.9 15.9 0 0 0 16.004 32C24.83 32 32 24.83 32 16S24.83 0 16.004 0zm0 29.09a13.05 13.05 0 0 1-6.66-1.83l-.478-.284-4.03 1.288 1.31-3.93-.31-.5A13.03 13.03 0 0 1 2.91 16c0-7.22 5.87-13.09 13.09-13.09 7.22 0 13.09 5.87 13.09 13.09 0 7.22-5.87 13.09-13.09 13.09zm7.18-9.81c-.39-.196-2.32-1.145-2.68-1.275-.36-.13-.62-.196-.88.196-.26.39-1.01 1.275-1.24 1.535-.23.26-.455.29-.845.096-.39-.196-1.65-.608-3.14-1.94-1.16-1.035-1.94-2.31-2.17-2.7-.23-.39-.024-.6.17-.793.174-.174.39-.455.585-.685.195-.23.26-.39.39-.65.13-.26.065-.49-.033-.685-.098-.196-.88-2.12-1.205-2.9-.317-.76-.64-.657-.88-.67-.23-.01-.49-.012-.75-.012-.26 0-.685.098-1.044.49-.358.39-1.37 1.34-1.37 3.26s1.402 3.78 1.597 4.04c.196.26 2.76 4.21 6.69 5.905.935.404 1.665.645 2.235.826.94.298 1.794.256 2.47.155.754-.112 2.32-.948 2.65-1.863.327-.915.327-1.7.23-1.863-.098-.163-.36-.26-.75-.455z"/></svg>
+</a>
+
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-header"><h3>Votre Panier</h3><button class="cart-close" onclick="toggleCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"><div class="cart-empty"><p style="font-size:40px;margin-bottom:16px;">🐟</p><p>Votre panier est vide</p></div></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total :</span><span id="cartTotal">0 FCFA</span></div>
+    <button class="checkout-btn" onclick="checkout()">Commander via WhatsApp</button>
+  </div>
+</aside>
+
+<script>
+const products = [
+  { id:1, name:"Alevins de Silure 5g", cat:"alevins", desc:"Alevins vigoureux de 5g, parfaits pour le démarrage en étang. Taux de survie 95%.", price:80, unit:"FCFA / unité", image:"https://images.unsplash.com/photo-1524704654690-b56c05c78a00?w=800&q=80", badge:"Best-seller" },
+  { id:2, name:"Alevins de Silure 10g", cat:"alevins", desc:"Calibre supérieur pour un démarrage accéléré. Idéal pour les pisciculteurs expérimentés.", price:120, unit:"FCFA / unité", image:"https://images.unsplash.com/photo-1534043464124-3be32fe000c9?w=800&q=80", badge:"Premium" },
+  { id:3, name:"Alevins de Tilapia", cat:"alevins", desc:"Souche génétiquement améliorée, croissance rapide et homogène. Disponible sur commande.", price:100, unit:"FCFA / unité", image:"https://images.unsplash.com/photo-1544943910-4c1dc44aab44?w=800&q=80", badge:"Nouveau" },
+  { id:4, name:"Poisson de table 500g", cat:"table", desc:"Calibre 500g, idéal restaurateurs et grossistes. Chair ferme, fraîcheur garantie.", price:2000, unit:"FCFA / kg", image:"https://images.unsplash.com/photo-1544943910-4c1dc44aab44?w=800&q=80", badge:"Prêt à la vente" },
+  { id:5, name:"Poisson de table 800g", cat:"table", desc:"Gros calibre pour hôtels et événements. Préparé sur commande, livré sous 48h.", price:2200, unit:"FCFA / kg", image:"https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=800&q=80", badge:"Gros calibre" },
+  { id:6, name:"Aliment démarrage 20kg", cat:"aliments", desc:"Aliment fin pour alevins jusqu'à 10g. Haute teneur en protéines (45%).", price:15000, unit:"FCFA / sac 20kg", image:"https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=1200&q=80", badge:"Complément" },
+  { id:7, name:"Aliment croissance 20kg", cat:"aliments", desc:"Aliment granulé pour grossissement. Protéines 35%, formulation équilibrée.", price:13000, unit:"FCFA / sac 20kg", image:"https://images.unsplash.com/photo-1534043464124-3be32fe000c9?w=800&q=80", badge:"Complément" },
+  { id:8, name:"Aliment finition 20kg", cat:"aliments", desc:"Dernière phase avant récolte. Optimise le rendement en chair.", price:14000, unit:"FCFA / sac 20kg", image:"https://images.unsplash.com/photo-1524704654690-b56c05c78a00?w=800&q=80", badge:"Complément" },
+];
+
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('productGrid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="prod-card reveal">
+      <div class="prod-image" style="background-image:url('${p.image}');">
+        <span class="prod-badge">${p.badge}</span>
+      </div>
+      <div class="prod-body">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="prod-price">
+          <div>
+            <span class="amount">${p.price.toLocaleString('fr-FR')} FCFA</span>
+            <span class="unit">${p.unit}</span>
+          </div>
+          <button onclick="addToCart(${p.id})">Ajouter</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  document.querySelectorAll('.reveal').forEach(el => {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    obs.observe(el);
+  });
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(btn.dataset.filter);
+  });
+});
+
+let cart = JSON.parse(localStorage.getItem('aquapro_cart') || '[]');
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(i => i.id === id);
+  if (existing) existing.qty++;
+  else cart.push({ ...product, qty: 1 });
+  updateCart(); toggleCart();
+}
+function removeFromCart(id) { cart = cart.filter(i => i.id !== id); updateCart(); }
+function updateCart() {
+  localStorage.setItem('aquapro_cart', JSON.stringify(cart));
+  const count = cart.reduce((s,i) => s+i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const itemsDiv = document.getElementById('cartItems');
+  const totalDiv = document.getElementById('cartTotal');
+  if (cart.length === 0) {
+    itemsDiv.innerHTML = `<div class="cart-empty"><p style="font-size:40px;margin-bottom:16px;">🐟</p><p>Votre panier est vide</p></div>`;
+    totalDiv.textContent = '0 FCFA'; return;
+  }
+  let total = 0;
+  itemsDiv.innerHTML = cart.map(item => {
+    total += item.price * item.qty;
+    return `<div class="cart-item">
+      <div class="cart-item-image" style="background-image:url('${item.image}');"></div>
+      <div class="cart-item-info"><h4>${item.name}</h4><p>${item.qty} × ${item.price.toLocaleString('fr-FR')} FCFA</p>
+      <div class="cart-item-price">${(item.price*item.qty).toLocaleString('fr-FR')} FCFA</div></div>
+      <button class="cart-item-remove" onclick="removeFromCart(${item.id})">🗑</button>
+    </div>`;
+  }).join('');
+  totalDiv.textContent = total.toLocaleString('fr-FR') + ' FCFA';
+}
+function toggleCart() {
+  document.getElementById('cartPanel').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('active');
+}
+function checkout() {
+  if (cart.length === 0) { alert('Votre panier est vide !'); return; }
+  const total = cart.reduce((s,i) => s + i.price*i.qty, 0);
+  let msg = `Bonjour AquaPro,%0A%0ACommande :%0A`;
+  cart.forEach(i => { msg += `- ${i.name} × ${i.qty} = ${(i.price*i.qty).toLocaleString('fr-FR')} FCFA%0A`; });
+  msg += `%0ATotal : ${total.toLocaleString('fr-FR')} FCFA`;
+  window.open(`https://wa.me/237600000000?text=${msg}`, '_blank');
+}
+
+window.addEventListener('scroll', () => {
+  const h = document.getElementById('headerWrapper');
+  if (window.scrollY > 50) h.classList.add('scrolled'); else h.classList.remove('scrolled');
+});
+
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
